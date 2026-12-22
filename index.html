@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Shared mailbox</title>
+<meta name="description" content="Open a shared mailbox with its encrypted link.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='17' y='28' width='30' height='22' rx='4' fill='white'/%3E%3Cpath d='M23 28v-6a9 9 0 0 1 18 0v6' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=20261222-share2">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<main class="wrap">
+  <!-- Invalid / loading screen: shown when there is no valid encrypted code.
+       This page has nothing else to offer — no mailbox creation, no account,
+       no navigation anywhere. -->
+  <section id="shareScreen" class="card share-screen" aria-live="polite">
+    <div class="empty">
+      <span class="empty-icon" id="shareScreenIcon">🔐</span>
+      <h1 id="shareScreenTitle">Opening shared mailbox…</h1>
+      <p id="shareScreenText">Checking the encrypted link. Please wait a moment.</p>
+    </div>
+  </section>
+
+  <!-- The one shared mailbox (only after the encrypted link checks out) -->
+  <section id="mailboxView" hidden>
+    <div class="mailbox-bar">
+      <span class="mailbox-bar-title">🔐 Shared mailbox</span>
+      <span class="chip">READ ONLY</span>
+    </div>
+
+    <div class="card address-card">
+      <span class="label">Shared email address — copy &amp; use it</span>
+      <div id="activeAddress" class="address"></div>
+      <div id="activeMeta" class="hint"></div>
+      <div class="address-actions">
+        <button id="copyBtn" class="btn primary" type="button">⧉ Copy address</button>
+        <button id="refreshBtn" class="btn ghost" type="button">↻ Refresh</button>
+        <span id="pollInfo" class="poll-info" role="status"></span>
+      </div>
+    </div>
+
+    <div id="otpCard" class="otp-card" hidden>
+      <div class="otp-left">
+        <span class="label otp-label">🔑 Latest OTP / verification code</span>
+        <div id="otpCode" class="otp-code">------</div>
+        <div id="otpFrom" class="hint"></div>
+      </div>
+      <button id="copyOtpBtn" class="btn primary big otp-copy" type="button">Copy OTP</button>
+    </div>
+    <div id="linkCard" class="link-card card" hidden></div>
+
+    <div class="card inbox-card">
+      <div class="card-head inbox-head">
+        <h2>📥 Inbox — OTP arrives here <span id="unreadBadge" class="badge badge-green" hidden>0 new</span></h2>
+        <div class="inbox-tools" role="toolbar" aria-label="Inbox tools">
+          <button id="inboxRefreshBtn" class="btn ghost small" type="button">↻ Refresh</button>
+          <button id="markReadBtn" class="btn ghost small" type="button" hidden>✓ Mark all read</button>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search mail…" aria-label="Search mail">
+            <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>✕</button>
+          </div>
+        </div>
+      </div>
+      <div id="inboxList" class="inbox-list" aria-live="polite"></div>
+    </div>
+
+    <p class="hint foot-note">This page opens only this one mailbox. Anyone with the full link can read it, so keep the link private.</p>
+  </section>
+</main>
+
+<!-- Reader modal -->
+<div id="readerModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="readerSubject">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">
+        <h3 id="readerSubject">Message</h3>
+        <p id="readerMeta" class="hint"></p>
+      </div>
+      <button id="readerClose" class="icon-btn" type="button" aria-label="Close message">✕</button>
+    </div>
+    <div id="readerOtp"></div>
+    <div class="row wrap reader-tools">
+      <div class="segmented" role="group" aria-label="Message view">
+        <button id="readerTextBtn" class="seg active" type="button">Plain text</button>
+        <button id="readerHtmlBtn" class="seg" type="button">HTML view</button>
+      </div>
+    </div>
+    <pre id="readerText" class="reader-text"></pre>
+    <iframe id="readerHtml" class="reader-html" sandbox="allow-popups allow-popups-to-escape-sandbox" hidden title="Email content"></iframe>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="share.js?v=20261222-share2"></script>
+</body>
+</html>
